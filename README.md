@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Agent Crawler Logo" width="300">
+</p>
+
 # Agent Crawler
 
 > **AI-Native Web Crawler with Smart Fallback & Summarization**
@@ -126,7 +130,52 @@ agent-crawl https://example.com --engine puppeteer
 agent-crawl https://example.com --provider claude
 ```
 
+### Skill Script (for Agents)
+
+For direct use without installation:
+
+```bash
+# Using the Python script directly
+python scripts/crawl.py https://example.com
+
+# With options
+python scripts/crawl.py https://example.com --summary brief --output result.md
+
+# Initialize config
+python scripts/crawl.py --init-config
+```
+
 ### Python API
+
+#### Simple API (Recommended)
+
+```python
+import asyncio
+from agent_crawler import crawl
+
+async def main():
+    # Simple crawl
+    result = await crawl("https://example.com")
+    print(result.markdown)
+    
+    # With summary
+    result = await crawl("https://example.com", summary="brief")
+    print(result.summary)
+
+asyncio.run(main())
+```
+
+#### Synchronous API
+
+```python
+from agent_crawler import crawl_sync
+
+# No async needed
+result = crawl_sync("https://example.com", summary="brief")
+print(result.markdown)
+```
+
+#### Advanced API
 
 ```python
 import asyncio
