@@ -1,0 +1,8 @@
+#!/bin/bash
+# Agent Crawler - Quick Crawl (Brief Summary)
+# Usage: agent-q <url>
+
+set -e
+
+# Run crawl with brief summary
+python -m agent_crawler.cli "$@" --summary brief

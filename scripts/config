@@ -1,0 +1,8 @@
+#!/bin/bash
+# Agent Crawler - Configuration Management
+# Usage: agent-config [init|show|get|set] [options]
+
+set -e
+
+# Forward to config subcommand
+python -m agent_crawler.cli config "$@"

@@ -1,0 +1,145 @@
+# Agent Crawler - Claude Code Rules
+
+## Project Context
+
+This is **agent-crawler**, an AI-Native Web Crawler with Smart Fallback & Summarization.
+
+When working on this project:
+1. Read `SKILL.md` for OpenClaw integration details
+2. Read `CLAUDE.md` for Claude Code usage patterns
+3. Keep the dual-standard compatibility in mind
+
+## Code Style Guidelines
+
+### Python
+- Use type hints everywhere (Python 3.9+)
+- Follow Google docstring convention
+- Line length: 88 characters (Black-compatible)
+- Use `async`/`await` for I/O operations
+- Prefer `pathlib.Path` over string paths
+
+### Naming Conventions
+- Package: `agent_crawler` (snake_case)
+- CLI command: `agent-crawl` (kebab-case)
+- Classes: `PascalCase`
+- Functions/variables: `snake_case`
+- Constants: `UPPER_SNAKE_CASE`
+
+### Error Handling
+- Use custom exception classes (e.g., `CrawlerError`, `LLMError`)
+- Include `is_retryable` and `is_blocked` flags for crawler errors
+- Provide helpful error messages with suggestions
+- Use `try/except` with specific exceptions, not bare `except:`
+
+### API Design
+- CrawlerEngine: Stateless, async dispatcher
+- Summarizer: Configurable provider, 4-level summaries
+- All public methods should have docstrings
+- Use Pydantic models for config validation
+
+## Common Tasks
+
+### Adding a New Crawler Engine
+1. Create class in `src/agent_crawler/crawler/` inheriting `BaseCrawler`
+2. Implement `fetch()` and `health_check()` methods
+3. Register in `CrawlerEngine` dispatcher
+4. Add tests in `tests/test_crawler.py`
+5. Update documentation in SKILL.md and CLAUDE.md
+
+### Adding a New LLM Provider
+1. Create class in `src/agent_crawler/llm/` inheriting `BaseLLM`
+2. Implement `generate()` method
+3. Register in `Summarizer` provider map
+4. Add config support in `config.py`
+5. Update documentation
+
+### Adding CLI Commands
+1. Add to `src/agent_crawler/cli.py` using Typer
+2. Use Rich for beautiful output
+3. Add proper error handling with `_format_error()`
+4. Update CLI examples in documentation
+
+## Testing
+
+- Use `pytest-asyncio` for async tests
+- Mock external APIs (Jina, OpenAI, Claude)
+- Test error conditions, not just happy path
+- Use `pytest.raises()` for exception testing
+- Maintain >80% code coverage
+
+## Documentation
+
+When updating code, also update:
+1. Docstrings (Google style)
+2. `SKILL.md` - OpenClaw skill documentation
+3. `CLAUDE.md` - Claude Code usage guide
+4. `README.md` - General project readme
+5. Examples in docstrings
+
+## Dependencies
+
+### Allowed (Core)
+- `httpx` - HTTP client (preferred over requests)
+- `typer` - CLI framework
+- `rich` - Terminal formatting
+- `pydantic` - Data validation
+- `pydantic-settings` - Config management
+
+### Allowed (Optional)
+- `openai` - OpenAI SDK
+- `anthropic` - Anthropic SDK
+- `playwright` - Browser automation
+- `markdownify` - HTML to Markdown
+
+### Avoid
+- `requests` (use `httpx` instead for async)
+- `click` (use `typer`)
+- `colorama` (use `rich`)
+
+## Configuration
+
+- Use Pydantic Settings for env var loading
+- Support both YAML and ENV config
+- Use dot notation for nested config access
+- Default config at `~/.config/agent-crawler/config.yaml`
+
+## Performance
+
+- Use connection pooling (httpx.AsyncClient)
+- Implement proper resource cleanup (`__aexit__`)
+- Chunk long content for LLM processing
+- Cache crawler instances where possible
+
+## Security
+
+- Never log API keys
+- Use env vars for secrets
+- Validate URLs before crawling
+- Respect robots.txt (when using Puppeteer)
+
+## Git Conventions
+
+- Commit message format: `type(scope): description`
+- Types: feat, fix, docs, style, refactor, test, chore
+- Scope: crawler, llm, cli, config, output, tests
+- Example: `feat(crawler): add timeout parameter to jina client`
+
+## Release Checklist
+
+Before releasing:
+1. Update version in `__version__.py`
+2. Update CHANGELOG.md
+3. Run full test suite: `pytest`
+4. Run type checks: `mypy src/`
+5. Run linting: `ruff check src/`
+6. Test CLI manually: `agent-crawl --version`
+7. Build package: `python -m build`
+8. Tag release: `git tag v0.x.x`
+
+## Claude Code Specific
+
+When Claude Code works with this project:
+- Suggest using `agent-crawl` CLI when user wants to crawl URLs
+- Use the Python API for complex integration tasks
+- Reference SKILL.md for OpenClaw integration patterns
+- Keep dual-standard compatibility in mind when making changes

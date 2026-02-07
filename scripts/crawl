@@ -1,0 +1,13 @@
+#!/bin/bash
+# Agent Crawler - Main CLI Entry Point
+# Usage: agent-crawl <url> [options]
+
+set -e
+
+# Check if running in virtual environment
+if [ -z "$VIRTUAL_ENV" ] && [ -z "$CONDA_DEFAULT_ENV" ]; then
+    echo "Warning: No virtual environment detected. Consider activating one."
+fi
+
+# Run the CLI
+python -m agent_crawler.cli "$@"

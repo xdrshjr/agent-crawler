@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-crawler"
+version = "0.2.0"
+description = "AI-Native Web Crawler with Smart Fallback & Summarization"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Agent Crawler Team" },
+]
+keywords = [
+    "agent",
+    "crawler",
+    "web-scraper",
+    "ai",
+    "llm",
+    "markdown",
+    "summarization",
+    "jina",
+    "puppeteer",
+    "url-to-markdown",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "httpx>=0.25.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0.0",
+    "markdownify>=0.11.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+claude = ["anthropic>=0.18.0"]
+puppeteer = ["playwright>=1.40.0"]
+all = [
+    "openai>=1.0.0",
+    "anthropic>=0.18.0",
+    "playwright>=1.40.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "black>=23.0.0",
+]
+
+[project.scripts]
+agent-crawl = "agent_crawler.cli:main"
+agent-crawler = "agent_crawler.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/agent-crawler"
+Documentation = "https://github.com/yourusername/agent-crawler#readme"
+Repository = "https://github.com/yourusername/agent-crawler"
+Issues = "https://github.com/yourusername/agent-crawler/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_crawler"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["src"]
